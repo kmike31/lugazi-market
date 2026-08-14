@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lugazi Market - Complete Ecosystem | First Prototype</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>body{font-family:Inter,sans-serif;background:#faf9f6}</style>
+</head>
+<body>
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-black/5">
+<div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center gap-3"><div class="w-9 h-9 bg-[#0f2316] rounded-xl flex items-center justify-center text-white font-black">L</div><div><div class="font-black leading-none" data-t="market">Lugazi Market</div><div class="text-[10px] opacity-60 uppercase tracking-widest" data-t="subtitle">Katale ka Lugazi • Complete</div></div></div>
+<div class="flex gap-2 items-center">
+<button onclick="toggleLang()" class="bg-white border border-black/10 px-3 py-2 rounded-full text-xs font-bold"><span id="langFlag">🇬🇧</span> <span id="langText">EN | LU</span></button>
+<a href="customer/register.html" class="hidden md:block bg-white border border-black/10 px-4 py-2 rounded-full text-xs font-bold" data-t="myAccount">My Account</a>
+<button onclick="toggleCart()" class="bg-[#0f2316] text-white px-5 py-2.5 rounded-full text-sm font-bold"><span data-t="cart">Cart</span> • <span id="cartCount">0</span></button>
+</div>
+</div>
+</nav>
+
+<div class="bg-[#0f2316] text-white">
+<div class="max-w-6xl mx-auto px-6 py-3 flex gap-6 text-xs overflow-x-auto">
+<a href="index.html" class="font-bold underline">🏠 <span data-t="home">Home</span></a>
+<a href="vendor/register.html" class="opacity-80 hover:opacity-100">🏪 <span data-t="vendorReg">Vendor Register</span></a>
+<a href="boda/register.html" class="opacity-80 hover:opacity-100">🛵 <span data-t="bodaReg">Boda Register</span></a>
+<a href="customer/register.html" class="opacity-80 hover:opacity-100">👤 <span data-t="custReg">Customer Account</span></a>
+<a href="admin/index.html" class="opacity-80 hover:opacity-100">👑 Admin</a>
+</div>
+</div>
+
+<div class="max-w-6xl mx-auto px-6">
+<div class="py-10">
+<div class="inline-flex items-center gap-2 bg-white border border-black/5 px-4 py-2 rounded-full text-xs font-bold shadow-sm" data-t="live">🟢 LIVE • Lugazi Central • Boda 2k • MoMo • Cash on Delivery</div>
+<h1 class="text-5xl md:text-7xl font-black tracking-tighter mt-6 leading-[0.85]"><span data-t="fresh1">Fresh from</span><br><span class="text-[#0f2316]" data-t="fresh2">Lugazi soils.</span></h1>
+<p class="opacity-60 mt-4 max-w-lg text-[15px]" data-t="desc">Complete ecosystem - Customers, Vendors, Boda riders, Admin. First prototype restored with Luganda.</p>
+<div class="flex gap-3 mt-8 flex-wrap">
+<div class="bg-white border border-black/5 rounded-2xl px-4 py-3 flex items-center gap-3"><div class="w-10 h-10 bg-green-50 rounded-xl flex items-center justify-center">🛵</div><div><div class="font-bold text-sm leading-none" data-t="bodaTitle">Boda Delivery</div><div class="text-xs opacity-60 mt-1">2,000 UGX • 20-30min</div></div></div>
+<div class="bg-white border border-black/5 rounded-2xl px-4 py-3 flex items-center gap-3"><div class="w-10 h-10 bg-yellow-50 rounded-xl flex items-center justify-center">📱</div><div><div class="font-bold text-sm leading-none">MTN MoMo • Airtel</div><div class="text-xs opacity-60 mt-1" data-t="payPhone">Pay on phone</div></div></div>
+<div class="bg-white border border-black/5 rounded-2xl px-4 py-3 flex items-center gap-3"><div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center">💵</div><div><div class="font-bold text-sm leading-none" data-t="codTitle">Cash on Delivery</div><div class="text-xs opacity-60 mt-1" data-t="codDesc">Pay when Boda arrives</div></div></div>
+</div>
+</div>
+
+<div class="flex gap-2 overflow-x-auto pb-4" id="cats"></div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-5 mt-4 pb-24" id="grid"></div>
+</div>
+
+<div id="cartModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden"><div class="absolute right-0 top-0 h-full w-full md:w-[420px] bg-white shadow-2xl p-6 overflow-auto">
+<div class="flex justify-between items-center"><h2 class="text-xl font-black"><span data-t="yourCart">Your Cart</span> • Lugazi</h2><button onclick="toggleCart()" class="w-9 h-9 bg-black/5 rounded-full">✕</button></div>
+<div id="cartItems" class="mt-6 space-y-3"></div>
+<div class="border-t border-black/10 mt-6 pt-6">
+<div class="flex justify-between text-sm opacity-60"><span data-t="subtotal">Subtotal</span><span id="subT">0 UGX</span></div>
+<div class="flex justify-between text-sm opacity-60 mt-2"><span data-t="bodaFee">Boda Delivery</span><span>2,000 UGX</span></div>
+<div class="flex justify-between font-black text-lg mt-3"><span data-t="total">Total</span><span id="grandT">2,000 UGX</span></div>
+<div class="mt-6 space-y-3">
+<div class="text-[11px] font-bold uppercase tracking-widest opacity-60" data-t="payMethod">Payment Method</div>
+<label class="flex items-center gap-3 border-2 border-[#0f2316] rounded-2xl p-4 cursor-pointer"><input type="radio" name="pay" checked><span class="font-bold text-sm">MTN MoMo</span></label>
+<label class="flex items-center gap-3 border border-black/10 rounded-2xl p-4 cursor-pointer"><input type="radio" name="pay"><span class="font-bold text-sm">Airtel Money</span></label>
+<label class="flex items-center gap-3 border border-black/10 rounded-2xl p-4 cursor-pointer"><input type="radio" name="pay"><span class="font-bold text-sm">💵 <span data-t="codTitle">Cash on Delivery</span></span><span class="ml-auto text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full" data-t="popular">Popular</span></label>
+<a href="customer/register.html" class="block text-center text-xs underline mt-3" data-t="needAccount">Need account? Create customer account</a>
+<input placeholder="Name" class="w-full mt-4 border border-black/10 rounded-full px-5 py-3.5 text-sm">
+<input placeholder="Phone 0772..." class="w-full mt-3 border border-black/10 rounded-full px-5 py-3.5 text-sm">
+<button onclick="checkout()" class="w-full mt-5 bg-[#0f2316] text-white py-4 rounded-full font-black" data-t="placeOrder">Place Order • Pay on Delivery</button>
+<p class="text-[11px] opacity-50 text-center mt-3" data-t="webale">Boda will call you in 20min • Webale nnyo!</p>
+</div>
+</div>
+</div></div>
+
+<script>
+const dict={
+ en:{
+  market:"Lugazi Market",subtitle:"Katale ka Lugazi • Complete",myAccount:"My Account",cart:"Cart",home:"Home",vendorReg:"Vendor Register",bodaReg:"Boda Register",custReg:"Customer Account",live:"🟢 LIVE • Lugazi Central • Boda 2k • MoMo • Cash on Delivery",fresh1:"Fresh from",fresh2:"Lugazi soils.",desc:"Complete ecosystem - Customers, Vendors, Boda riders, Admin. First prototype restored with Luganda.",bodaTitle:"Boda Delivery",payPhone:"Pay on phone",codTitle:"Cash on Delivery",codDesc:"Pay when Boda arrives",yourCart:"Your Cart",subtotal:"Subtotal",bodaFee:"Boda Delivery",total:"Total",payMethod:"Payment Method",popular:"Popular",needAccount:"Need account? Create customer account",placeOrder:"Place Order • Pay on Delivery",webale:"Boda will call you in 20min • Webale nnyo!",all:"All",matooke:"Matooke",tomatoes:"Tomatoes",furniture:"Furniture",hardware:"Hardware",electronics:"Electronics",fashion:"Fashion",addCart:"Add to Cart • Boda 2k",matookeName:"Matooke Bunch - Kibuzi",tomatoName:"Tomatoes Fresh Pile",furnName:"L-Sofa Teal + Gold Set",hardName:"Hardware - Paint, Pipes",elecName:"Hisense Appliances",fashName:"Second-hand Shirt"
+ },
+ lu:{
+  market:"Katale ka Lugazi",subtitle:"Lugazi Market • Yonna",myAccount:"Akawunti Yange",cart:"Ekikapu",home:"Awaka",vendorReg:"Wandisa Yewandise",bodaReg:"Boda Yewandise",custReg:"Akawunti ya Bakasitoma",live:"🟢 LIVE • Lugazi Central • Boda 2k • MoMo • Sasula Boda Lwatuuka",fresh1:"Biva mu",fresh2:"ttaka lya Lugazi.",desc:"Byonna - Bakasitoma, Bawandisi, Boda, Admin. First prototype ne Luganda.",bodaTitle:"Boda Boda",payPhone:"Sasula ku ssimu",codTitle:"Sasula Boda Lwatuuka",codDesc:"Sasula Boda Lwatuuka",yourCart:"Ekikapu Kyo",subtotal:"Omutango",bodaFee:"Boda",total:"Omugatte",payMethod:"Enkola yokusasula",popular:"Eya ttutumu",needAccount:"olina akawunti? Kola akawunti",placeOrder:"Lagira Kati • Sasula Boda",webale:"Webale nnyo! Boda ajja kukukubira mu ddakiika 20!",all:"Byonna",matooke:"Amatooke",tomatoes:"Nyanya",furniture:"Ebitebe",hardware:"Hardware",electronics:"Ebyuma",fashion:"Ebyambalo",addCart:"Gula Kati • Boda 2k",matookeName:"Amatooke Ekibbo Kibuzi",tomatoName:"Nyanya Nnungi",furnName:"Sofa Enungi Teal",hardName:"Hardware Penti Paipu",elecName:"Ebyuma Hisense",fashName:"Ekikooti Ekyambadde"
+ }
+};
+let lang='en';
+function t(k){return dict[lang][k]||k;}
+function toggleLang(){
+ lang=lang==='en'?'lu':'en';
+ document.getElementById('langFlag').innerText=lang==='en'?'🇬🇧':'🇺🇬';
+ document.querySelectorAll('[data-t]').forEach(el=>{el.innerText=t(el.dataset.t);});
+ renderCats(); renderGrid();
+}
+const products=[
+{id:1,nameKey:'matookeName',catKey:'matooke',loc:'Buvuma',price:15000,img:'',emoji:'🍌'},
+{id:2,nameKey:'tomatoName',catKey:'tomatoes',loc:'Kawolo',price:8000,img:'images/tomatoes.jpg'},
+{id:3,nameKey:'furnName',catKey:'furniture',loc:'Lugazi',price:850000,img:'images/furniture.jpg'},
+{id:4,nameKey:'fashName',catKey:'fashion',loc:'Owino',price:25000,img:'',emoji:'👕'},
+{id:5,nameKey:'hardName',catKey:'hardware',loc:'Lugazi',price:45000,img:'images/hardware.jpg'},
+{id:6,nameKey:'elecName',catKey:'electronics',loc:'New',price:1200000,img:'images/electronics.jpg'},
+];
+const cats=['all','matooke','tomatoes','furniture','hardware','electronics','fashion'];
+let active='all', cart=[];
+function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button onclick="setCat('${c}')" class="px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap border ${active===c?'bg-[#0f2316] text-white border-[#0f2316]':'bg-white border-black/10'}">${t(c)}</button>`).join('')}
+function setCat(c){active=c;renderCats();renderGrid();}
+function renderGrid(){
+ const filtered=active==='all'?products:products.filter(p=>p.catKey===active);
+ document.getElementById('grid').innerHTML=filtered.map(p=>`<div class="group bg-white border border-black/5 rounded-[22px] p-3 hover:shadow-xl hover:-translate-y-1 transition-all"><div class="bg-[#f6f5f0] rounded-[16px] h-52 overflow-hidden flex items-center justify-center relative">${p.img?`<img src="${p.img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">`:`<span class="text-6xl">${p.emoji}</span>`}<div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2.5 py-1 rounded-full text-[10px] font-bold">${p.loc}</div></div><div class="pt-4 px-1"><div class="font-bold text-[14px] leading-tight">${t(p.nameKey)}</div><div class="font-black text-[16px] mt-2">${p.price.toLocaleString()} UGX</div><button onclick="addCart(${p.id})" class="w-full mt-4 bg-[#0f2316] text-white rounded-full py-2.5 text-[13px] font-bold">${t('addCart')}</button></div></div>`).join('');
+}
+function addCart(id){const p=products.find(x=>x.id===id);cart.push(p);updateCart();toggleCart(true);}
+function updateCart(){
+ document.getElementById('cartCount').innerText=cart.length;
+ const total=cart.reduce((s,i)=>s+i.price,0);
+ document.getElementById('subT').innerText=total.toLocaleString()+' UGX';
+ document.getElementById('grandT').innerText=(total+2000).toLocaleString()+' UGX';
+ document.getElementById('cartItems').innerHTML=cart.map((p,i)=>`<div class="flex gap-3 items-center bg-[#faf9f6] p-3 rounded-2xl"><div class="w-12 h-12 bg-white rounded-xl overflow-hidden flex items-center justify-center">${p.img?`<img src="${p.img}" class="w-full h-full object-cover">`:'📦'}</div><div class="flex-1"><div class="font-bold text-sm">${t(p.nameKey)}</div><div class="text-xs opacity-60">${p.price.toLocaleString()} UGX</div></div><button onclick="removeItem(${i})" class="text-xs">✕</button></div>`).join('')||'<p class="opacity-50 text-sm">Empty</p>';
+}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function toggleCart(force){const m=document.getElementById('cartModal');if(force){m.classList.remove('hidden');return;}m.classList.toggle('hidden');}
+function checkout(){alert(dict[lang].webale);cart=[];updateCart();toggleCart();}
+renderCats();renderGrid();
+</script>
+</body>
+</html>
